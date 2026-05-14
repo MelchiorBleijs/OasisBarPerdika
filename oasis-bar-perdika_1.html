@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oasis Cafe-Bar — Perdika, Ελλάδα</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@100;300;400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sand: #f2e9d8; --warm-white: #faf7f2; --sea: #1e4d66;
+      --sea-mid: #2e7a9e; --sea-light: #7dc4d8; --terra: #c4714a;
+      --terra-dark: #a05538; --text-mid: #4a4035; --text-light: #8a7e72;
+      --gold: #c9a84c; --night: #0a1a24; --night2: #0d2233;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { background:var(--night); color:var(--sand); font-family:'Josefin Sans',sans-serif; font-weight:300; overflow-x:hidden; }
+
+    /* NAV */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:100;
+      background:rgba(10,26,36,0.95); backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(196,113,74,0.2);
+      display:flex; justify-content:space-between; align-items:center;
+      padding:0.75rem 2.5rem;
+    }
+    .nav-logo { font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-weight:300; letter-spacing:0.12em; color:var(--sea-light); }
+    .nav-logo em { color:var(--terra); font-style:italic; }
+    .nav-center { display:flex; gap:2rem; }
+    .nav-center a { text-decoration:none; font-size:0.58rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(242,233,216,0.5); transition:color 0.3s; }
+    .nav-center a:hover { color:var(--terra); }
+    .lang-btns { display:flex; gap:0.35rem; }
+    .lb {
+      background:transparent; border:1px solid rgba(125,196,216,0.2);
+      color:rgba(242,233,216,0.45); font-family:'Josefin Sans',sans-serif;
+      font-size:0.58rem; letter-spacing:0.18em; text-transform:uppercase;
+      padding:0.32rem 0.75rem; cursor:pointer; transition:all 0.25s;
+    }
+    .lb:hover, .lb.active { background:var(--terra); border-color:var(--terra); color:#fff; }
+    @media(max-width:768px){ .nav-center{display:none;} nav{padding:0.75rem 1rem;} }
+
+    /* HERO */
+    .hero {
+      min-height:100vh; display:flex; flex-direction:column;
+      justify-content:center; align-items:center; text-align:center;
+      padding-top:5rem; position:relative; overflow:hidden;
+      background: radial-gradient(ellipse at 50% 10%, rgba(61,143,168,0.22) 0%, transparent 55%),
+                  radial-gradient(ellipse at 80% 80%, rgba(196,113,74,0.14) 0%, transparent 50%),
+                  var(--night);
+    }
+    .hero-eye { font-size:0.58rem; letter-spacing:0.4em; text-transform:uppercase; color:var(--terra); margin-bottom:1.5rem; animation:fadeUp 1s ease 0.4s both; }
+    .hero h1 { font-family:'Cormorant Garamond',serif; font-size:clamp(4.5rem,12vw,11rem); font-weight:300; line-height:0.9; color:var(--sand); animation:fadeUp 1s ease 0.6s both; }
+    .hero h1 em { display:block; font-style:italic; color:var(--terra); text-shadow:0 0 80px rgba(196,113,74,0.3); }
+    .hero-sub { font-size:0.62rem; letter-spacing:0.32em; text-transform:uppercase; color:var(--sea-light); margin-top:1.8rem; animation:fadeUp 1s ease 0.8s both; }
+    .hero-since { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1rem; color:rgba(242,233,216,0.38); margin-top:0.5rem; animation:fadeUp 1s ease 0.9s both; }
+    .hero-cta { display:flex; gap:1rem; margin-top:3rem; animation:fadeUp 1s ease 1s both; }
+    .btn { display:inline-block; text-decoration:none; font-size:0.58rem; letter-spacing:0.2em; text-transform:uppercase; padding:0.9rem 2rem; border:1px solid; transition:all 0.3s; cursor:pointer; }
+    .btn-p { background:var(--terra); color:#fff; border-color:var(--terra); }
+    .btn-p:hover { background:var(--terra-dark); border-color:var(--terra-dark); }
+    .btn-o { background:transparent; color:var(--sea-light); border-color:var(--sea-light); }
+    .btn-o:hover { background:var(--sea-light); color:var(--night); }
+    .scroll-hint { position:absolute; bottom:2rem; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:0.5rem; animation:fadeUp 1s ease 1.2s both; }
+    .scroll-hint span { font-size:0.52rem; letter-spacing:0.25em; text-transform:uppercase; color:rgba(242,233,216,0.28); }
+    .sline { width:1px; height:38px; background:linear-gradient(to bottom, var(--terra), transparent); animation:spulse 2s ease-in-out infinite; }
+
+    /* COCKTAIL SECTION */
+    .sect { padding:6rem 2.5rem; }
+    .sect-inner { max-width:1280px; margin:0 auto; }
+    .slabel { font-size:0.58rem; letter-spacing:0.35em; text-transform:uppercase; color:var(--terra); margin-bottom:0.75rem; }
+    .sheading { font-family:'Cormorant Garamond',serif; font-size:clamp(2.5rem,4.5vw,4.5rem); font-weight:300; line-height:1.04; color:var(--sand); }
+    .sheading em { font-style:italic; color:var(--terra); }
+
+    .cktl-section { background:linear-gradient(180deg, var(--night) 0%, var(--night2) 100%); }
+    .cktl-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start; margin-top:0; }
+    .cktl-intro { font-size:0.85rem; line-height:1.92; color:rgba(242,233,216,0.58); margin-top:1.6rem; max-width:48ch; }
+    .cktl-list { margin-top:2.5rem; display:grid; grid-template-columns:1fr 1fr; gap:1px; border:1px solid rgba(125,196,216,0.1); }
+    .ci { padding:1.3rem 1.5rem; border-right:1px solid rgba(125,196,216,0.1); border-bottom:1px solid rgba(125,196,216,0.1); transition:all 0.3s; position:relative; overflow:hidden; }
+    .ci::after { content:''; position:absolute; bottom:0; left:0; right:0; height:2px; background:linear-gradient(to right, var(--terra), var(--gold)); transform:scaleX(0); transform-origin:left; transition:transform 0.35s; }
+    .ci:hover { background:rgba(196,113,74,0.07); }
+    .ci:hover::after { transform:scaleX(1); }
+    .ci-name { font-family:'Cormorant Garamond',serif; font-size:1.05rem; color:var(--sand); margin-bottom:0.2rem; }
+    .ci-desc { font-size:0.62rem; line-height:1.6; color:rgba(242,233,216,0.45); }
+
+    .cktl-right { display:flex; flex-direction:column; gap:1.5rem; padding-top:1rem; }
+    .feat-card { background:linear-gradient(135deg, rgba(196,113,74,0.13) 0%, rgba(30,77,102,0.18) 100%); border:1px solid rgba(196,113,74,0.28); padding:2.2rem; position:relative; overflow:hidden; }
+    .feat-card::before { content:'🍹'; position:absolute; right:1.2rem; top:1.2rem; font-size:2.8rem; opacity:0.12; }
+    .feat-tag { font-size:0.58rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--sea-light); margin-bottom:0.8rem; }
+    .feat-name { font-family:'Cormorant Garamond',serif; font-size:2.3rem; font-weight:300; font-style:italic; color:var(--terra); line-height:1.1; }
+    .feat-desc { font-size:0.8rem; line-height:1.85; color:rgba(242,233,216,0.65); margin-top:0.8rem; }
+    .pull { border-left:2px solid var(--terra); padding-left:1.4rem; }
+    .pull p { font-family:'Cormorant Garamond',serif; font-size:1.05rem; font-style:italic; line-height:1.65; color:rgba(242,233,216,0.75); }
+    .pull span { font-size:0.56rem; letter-spacing:0.18em; text-transform:uppercase; color:rgba(242,233,216,0.3); display:block; margin-top:0.5rem; }
+
+    /* ABOUT */
+    .about-section { background:var(--night2); }
+    .about-grid { display:grid; grid-template-columns:1.2fr 1fr; gap:6rem; align-items:center; }
+    .about-text p { font-size:0.88rem; line-height:1.95; color:rgba(242,233,216,0.6); margin-top:1.6rem; max-width:50ch; }
+    .badge-row { display:flex; flex-wrap:wrap; gap:0.6rem; margin-top:2.2rem; }
+    .badge { font-size:0.56rem; letter-spacing:0.18em; text-transform:uppercase; padding:0.38rem 0.9rem; border:1px solid rgba(125,196,216,0.22); color:var(--sea-light); }
+    .stats { display:grid; grid-template-columns:1fr 1fr; gap:1px; border:1px solid rgba(125,196,216,0.12); }
+    .sc { padding:1.8rem 1.6rem; border-right:1px solid rgba(125,196,216,0.12); border-bottom:1px solid rgba(125,196,216,0.12); }
+    .sc-num { font-family:'Cormorant Garamond',serif; font-size:3rem; font-weight:300; color:var(--terra); line-height:1; }
+    .sc-lbl { font-size:0.56rem; letter-spacing:0.18em; text-transform:uppercase; color:rgba(242,233,216,0.35); margin-top:0.35rem; }
+
+    /* MENU TABS */
+    .menu-section { background:var(--night); }
+    .menu-tabs { display:flex; flex-wrap:wrap; justify-content:center; gap:0.4rem; margin:2.5rem 0 3rem; }
+    .tb { background:transparent; border:1px solid rgba(125,196,216,0.18); color:rgba(242,233,216,0.45); font-family:'Josefin Sans',sans-serif; font-size:0.56rem; letter-spacing:0.18em; text-transform:uppercase; padding:0.48rem 1.2rem; cursor:pointer; transition:all 0.25s; }
+    .tb.active,.tb:hover { background:var(--terra); border-color:var(--terra); color:#fff; }
+    .mpanel { display:none; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1.3rem; }
+    .mpanel.active { display:grid; }
+    .mc { border:1px solid rgba(125,196,216,0.1); padding:1.8rem 1.6rem; background:rgba(255,255,255,0.02); transition:all 0.3s; position:relative; overflow:hidden; }
+    .mc::after { content:''; position:absolute; bottom:0; left:0; right:0; height:1px; background:linear-gradient(to right,var(--terra),var(--gold)); transform:scaleX(0); transition:transform 0.3s; }
+    .mc:hover { background:rgba(196,113,74,0.05); } .mc:hover::after { transform:scaleX(1); }
+    .mc-icon { font-size:1.7rem; margin-bottom:0.9rem; display:block; }
+    .mc h3 { font-family:'Cormorant Garamond',serif; font-size:1.15rem; color:var(--sand); margin-bottom:0.45rem; }
+    .mc p { font-size:0.68rem; line-height:1.68; color:rgba(242,233,216,0.48); }
+
+    /* AMBIANCE */
+    .amb-section { background:var(--night2); }
+    .amb-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start; }
+    .features { margin-top:2.2rem; display:flex; flex-direction:column; gap:0.5rem; }
+    .fi { display:flex; gap:1rem; padding:0.9rem 1.1rem; border-left:2px solid transparent; transition:all 0.3s; }
+    .fi:hover { border-left-color:var(--terra); background:rgba(196,113,74,0.04); }
+    .fi-icon { font-size:1.05rem; width:1.5rem; text-align:center; flex-shrink:0; margin-top:0.1rem; }
+    .fi-text { font-size:0.77rem; line-height:1.6; color:rgba(242,233,216,0.57); }
+    .fi-text strong { display:block; color:var(--sand); font-weight:300; margin-bottom:0.12rem; }
+    .mosaic { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:210px 210px; gap:0.7rem; }
+    .mt { overflow:hidden; position:relative; }
+    .mt:first-child { grid-row:1/3; }
+    .mt img { width:100%; height:100%; object-fit:cover; transition:transform 0.6s; filter:brightness(0.8) saturate(1.1); }
+    .mt:hover img { transform:scale(1.06); }
+    .mt-ov { position:absolute; inset:0; background:linear-gradient(to top, rgba(10,26,36,0.45) 0%, transparent 50%); pointer-events:none; }
+
+    /* REVIEWS */
+    .rev-section { background:var(--night); text-align:center; }
+    .rating-big { font-family:'Cormorant Garamond',serif; font-size:5.5rem; font-weight:300; color:var(--terra); line-height:1; margin-top:1.5rem; }
+    .stars { color:var(--gold); font-size:1.2rem; letter-spacing:0.1em; }
+    .rsource { font-size:0.56rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(242,233,216,0.28); margin-top:0.4rem; }
+    .rev-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:1.2rem; margin-top:3rem; text-align:left; }
+    .rc { background:rgba(255,255,255,0.03); border:1px solid rgba(125,196,216,0.1); padding:1.8rem; position:relative; }
+    .rc::before { content:'"'; position:absolute; top:-0.8rem; left:1.2rem; font-family:'Cormorant Garamond',serif; font-size:5.5rem; color:var(--terra); opacity:0.1; line-height:1; }
+    .rc-stars { color:var(--gold); font-size:0.72rem; margin-bottom:0.7rem; }
+    .rc p { font-family:'Cormorant Garamond',serif; font-size:1rem; font-style:italic; line-height:1.75; color:rgba(242,233,216,0.72); }
+    .rc-auth { font-size:0.56rem; letter-spacing:0.18em; text-transform:uppercase; color:rgba(242,233,216,0.28); margin-top:1rem; }
+
+    /* INFO */
+    .info-section { display:grid; grid-template-columns:1fr 1fr 1fr; background:var(--night); }
+    .ib { padding:4.5rem 3.5rem; border-right:1px solid rgba(125,196,216,0.07); }
+    .ib:last-child { border-right:none; }
+    .ib-lbl { font-size:0.56rem; letter-spacing:0.28em; text-transform:uppercase; color:var(--terra); margin-bottom:1.3rem; }
+    .ib-h { font-family:'Cormorant Garamond',serif; font-size:1.9rem; font-weight:300; color:var(--sand); margin-bottom:1.3rem; }
+    .ib p, .ib a { font-size:0.78rem; line-height:1.9; color:rgba(242,233,216,0.5); text-decoration:none; }
+    .ib a:hover { color:var(--sand); }
+    .hr-row { display:flex; justify-content:space-between; font-size:0.7rem; padding:0.38rem 0; color:rgba(242,233,216,0.5); border-bottom:1px solid rgba(255,255,255,0.05); }
+    .hr-row:last-child { border-bottom:none; }
+    .open-t { color:var(--sea-light); font-size:0.56rem; }
+    .soc { display:flex; gap:0.6rem; margin-top:1.3rem; }
+    .sl { display:inline-flex; align-items:center; justify-content:center; width:2.3rem; height:2.3rem; border:1px solid rgba(125,196,216,0.18); color:var(--sea-light); text-decoration:none; font-size:0.72rem; transition:all 0.3s; }
+    .sl:hover { background:var(--terra); border-color:var(--terra); color:#fff; }
+    .map-a { display:inline-flex; align-items:center; gap:0.45rem; margin-top:1.1rem; color:var(--sea-light); text-decoration:none; font-size:0.58rem; letter-spacing:0.14em; text-transform:uppercase; transition:color 0.3s; }
+    .map-a:hover { color:var(--sand); }
+    .ta-link { display:inline-flex; align-items:center; gap:0.5rem; margin-top:0.8rem; font-size:0.58rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--sea-light); text-decoration:none; border:1px solid rgba(125,196,216,0.18); padding:0.45rem 0.9rem; transition:all 0.3s; }
+    .ta-link:hover { background:rgba(125,196,216,0.08); }
+    .ta-dot { width:0.75rem; height:0.75rem; background:#00aa6c; border-radius:50%; display:inline-block; flex-shrink:0; }
+
+    footer { background:#050d12; padding:1.8rem 2.5rem; display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(196,113,74,0.1); }
+    .fl { font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-weight:300; color:rgba(242,233,216,0.35); }
+    .fc { font-size:0.55rem; letter-spacing:0.12em; text-transform:uppercase; color:rgba(242,233,216,0.18); }
+    .divline { height:1px; background:linear-gradient(to right, transparent, var(--terra), transparent); }
+    .reveal { opacity:0; transform:translateY(26px); transition:opacity 0.8s ease, transform 0.8s ease; }
+    .reveal.vis { opacity:1; transform:translateY(0); }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(22px);} to{opacity:1;transform:translateY(0);} }
+    @keyframes spulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+    @media(max-width:900px){
+      .sect{padding:4rem 1.2rem;}
+      .cktl-grid,.about-grid,.amb-grid{grid-template-columns:1fr; gap:2.5rem;}
+      .cktl-list{grid-template-columns:1fr;}
+      .mosaic{grid-template-columns:1fr 1fr; grid-template-rows:150px 150px;}
+      .mt:first-child{grid-row:auto;}
+      .info-section{grid-template-columns:1fr;}
+      .ib{padding:3rem 1.5rem; border-right:none; border-bottom:1px solid rgba(125,196,216,0.07);}
+      footer{flex-direction:column; gap:0.8rem; text-align:center;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Oasis <em>Cafe-Bar</em></div>
+  <div class="nav-center">
+    <a href="#cocktails" data-k="nav_c">Κοκτέιλ</a>
+    <a href="#about" data-k="nav_a">Σχετικά</a>
+    <a href="#menu" data-k="nav_m">Μενού</a>
+    <a href="#info" data-k="nav_i">Επικοινωνία</a>
+  </div>
+  <div class="lang-btns">
+    <button class="lb active" onclick="setLang('el')">ΕΛ</button>
+    <button class="lb" onclick="setLang('en')">EN</button>
+    <button class="lb" onclick="setLang('de')">DE</button>
+    <button class="lb" onclick="setLang('nl')">NL</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eye" data-k="h_eye">Κεντρική Πλατεία · Περδίκα, Θεσπρωτία</p>
+  <h1>Oasis<em data-k="h_sub">Cafe-Bar</em></h1>
+  <p class="hero-sub" data-k="h_since">Από το 1998 · Κάθε μέρα ανοιχτό</p>
+  <p class="hero-since" data-k="h_tagline">Η δική σου όαση στην καρδιά της Περδίκας</p>
+  <div class="hero-cta">
+    <a href="#cocktails" class="btn btn-p" data-k="h_btn1">Τα Κοκτέιλ μας</a>
+    <a href="#info" class="btn btn-o" data-k="h_btn2">Βρες μας</a>
+  </div>
+  <div class="scroll-hint"><div class="sline"></div><span data-k="scroll">Κάτω</span></div>
+</section>
+
+<!-- COCKTAILS -->
+<section class="sect cktl-section" id="cocktails">
+  <div class="sect-inner reveal">
+    <div class="cktl-grid">
+      <div>
+        <p class="slabel" data-k="cl_lbl">Signature Cocktails</p>
+        <h2 class="sheading" data-k="cl_h">Τα κοκτέιλ μας<br><em>σε ταξιδεύουν</em></h2>
+        <p class="cktl-intro" data-k="cl_intro">Από κλασικά στα χέρια έμπειρων barmen έως ειδικές δημιουργίες του Oasis — κάθε ποτό φτιάχνεται με μεράκι και φρέσκα υλικά. Δοκίμασε τα φρουτένια κοκτέιλ μας ή το διάσημο Long Island Iced Tea.</p>
+        <div class="cktl-list">
+          <div class="ci"><div class="ci-name">Long Island Iced Tea</div><div class="ci-desc" data-k="ci1">Βότκα, τεκίλα, ρούμι, τζιν, τριπλ σεκ &amp; λεμόνι</div></div>
+          <div class="ci"><div class="ci-name">Mojito</div><div class="ci-desc" data-k="ci2">Ρούμι, φρέσκια μέντα, λάιμ, ζάχαρη &amp; soda</div></div>
+          <div class="ci"><div class="ci-name">Cosmopolitan</div><div class="ci-desc" data-k="ci3">Βότκα, τριπλ σεκ, κράνμπερι &amp; λάιμ</div></div>
+          <div class="ci"><div class="ci-name">Margarita</div><div class="ci-desc" data-k="ci4">Τεκίλα, τριπλ σεκ, φρέσκος χυμός λάιμ</div></div>
+          <div class="ci"><div class="ci-name">Daiquiri</div><div class="ci-desc" data-k="ci5">Λευκό ρούμι, χυμός λεμονιού, ζάχαρη</div></div>
+          <div class="ci"><div class="ci-name">Caipirinha</div><div class="ci-desc" data-k="ci6">Cachaça, λάιμ, ζάχαρη — φρέσκο &amp; δυνατό</div></div>
+          <div class="ci"><div class="ci-name">Zombie</div><div class="ci-desc" data-k="ci7">Τρία είδη ρούμι, χυμοί φρούτων &amp; μπέρμπον</div></div>
+          <div class="ci"><div class="ci-name" data-k="ci8_name">Φρουτένια Δημιουργία</div><div class="ci-desc" data-k="ci8">Εποχιακά φρέσκα φρούτα — η έκπληξη της ημέρας</div></div>
+        </div>
+      </div>
+      <div class="cktl-right">
+        <div class="feat-card">
+          <div class="feat-tag" data-k="ft_tag">★ Αγαπημένο των επισκεπτών</div>
+          <div class="feat-name">Long Island<br>Iced Tea</div>
+          <p class="feat-desc" data-k="ft_desc">Το κλασικό μας, φτιαγμένο με τον παραδοσιακό τρόπο από φιλικό προσωπικό. Τέλεια ισορροπία ισχύος και γεύσης — δοκίμασέ το και καταλαβαίνεις γιατί είναι bestseller.</p>
+        </div>
+        <div class="pull">
+          <p data-k="rv_c1">"Πολύ νόστιμο Long Island Iced Tea, φτιαγμένο σωστά από πολύ φιλικό προσωπικό. Καλή αξία για χρήμα."</p>
+          <span>— TripAdvisor</span>
+        </div>
+        <div class="pull">
+          <p data-k="rv_c2">"Νόστιμο κοκτέιλ με φρούτα αντί για ξηρούς καρπούς και ποικιλία γεύσεων παγωτού! Πολύ φιλικό προσωπικό!"</p>
+          <span>— TripAdvisor</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divline"></div>
+
+<!-- ABOUT -->
+<section class="sect about-section" id="about">
+  <div class="sect-inner reveal">
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="slabel" data-k="ab_lbl">Η ιστορία μας</p>
+        <h2 class="sheading" data-k="ab_h">Η καρδιά<br><em>της Περδίκας</em></h2>
+        <p data-k="ab_p1">Από το 1998, το Oasis Cafe-Bar βρίσκεται στην κεντρική πλατεία της Περδίκας Θεσπρωτίας — το ιδανικό σημείο συνάντησης για κατοίκους και επισκέπτες από όλο τον κόσμο.</p>
+        <p data-k="ab_p2">Η Περδίκα είναι το μεγαλύτερο χωριό της Θεσπρωτίας, ανάμεσα στη Σύβοτα (12χλμ) και την Πάργα (15χλμ), με θέα στο Ιόνιο πέλαγος και στα νησιά Κέρκυρα και Παξοί. Ελάτε να χαλαρώσετε, να απολαύσετε τη μουσική και να πιείτε το ποτό σας.</p>
+        <div class="badge-row">
+          <span class="badge" data-k="b1">Δωρεάν WiFi</span>
+          <span class="badge" data-k="b2">Υπαίθρια καθίσματα</span>
+          <span class="badge" data-k="b3">Κάρτες &amp; Ψηφιακή πληρωμή</span>
+          <span class="badge" data-k="b4">Travellers' Choice</span>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="sc"><div class="sc-num">4.7</div><div class="sc-lbl" data-k="st1">TripAdvisor</div></div>
+        <div class="sc"><div class="sc-num">1998</div><div class="sc-lbl" data-k="st2">Ίδρυση</div></div>
+        <div class="sc"><div class="sc-num">24/7</div><div class="sc-lbl" data-k="st3">Ανοιχτό κάθε μέρα</div></div>
+        <div class="sc"><div class="sc-num">#1</div><div class="sc-lbl" data-k="st4">Bar στην Περδίκα</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="sect menu-section" id="menu">
+  <div class="sect-inner reveal" style="text-align:center;">
+    <p class="slabel" data-k="mn_lbl">Τι σερβίρουμε</p>
+    <h2 class="sheading" data-k="mn_h">Το <em>μενού μας</em></h2>
+    <div class="menu-tabs">
+      <button class="tb active" onclick="showTab('t_cktl',this)" data-k="tab1">Κοκτέιλ</button>
+      <button class="tb" onclick="showTab('t_coffee',this)" data-k="tab2">Καφές &amp; Τσάι</button>
+      <button class="tb" onclick="showTab('t_sweet',this)" data-k="tab3">Γλυκά &amp; Παγωτό</button>
+      <button class="tb" onclick="showTab('t_drink',this)" data-k="tab4">Ποτά &amp; Μπύρα</button>
+    </div>
+    <div class="mpanel active" id="t_cktl">
+      <div class="mc"><span class="mc-icon">🍹</span><h3 data-k="mc1h">Κλασικά Κοκτέιλ</h3><p data-k="mc1">Mojito, Cosmopolitan, Margarita, Daiquiri — φτιαγμένα τέλεια κάθε φορά.</p></div>
+      <div class="mc"><span class="mc-icon">🥂</span><h3>Long Island Iced Tea</h3><p data-k="mc2">Το bestseller μας. Πέντε λευκά πνεύματα, cola και λεμόνι.</p></div>
+      <div class="mc"><span class="mc-icon">🍓</span><h3 data-k="mc3h">Φρουτένια Κοκτέιλ</h3><p data-k="mc3">Εποχιακά φρέσκα φρούτα, δημιουργικές συνταγές.</p></div>
+      <div class="mc"><span class="mc-icon">🧊</span><h3 data-k="mc4h">Frozen Cocktails</h3><p data-k="mc4">Παγωμένες δημιουργίες για καυτές καλοκαιρινές μέρες.</p></div>
+      <div class="mc"><span class="mc-icon">🥃</span><h3>Shots</h3><p data-k="mc5">Επιλογή spirits και shots για τα πιο ξεχάστα βράδια.</p></div>
+      <div class="mc"><span class="mc-icon">🫧</span><h3>Mocktails</h3><p data-k="mc6">Χωρίς αλκοόλ, εξίσου νόστιμα — για όλους.</p></div>
+    </div>
+    <div class="mpanel" id="t_coffee">
+      <div class="mc"><span class="mc-icon">☕</span><h3 data-k="mk1h">Ελληνικός Καφές</h3><p data-k="mk1">Ελληνικός, φραπέ και freddo espresso — όπως τον αγαπάς.</p></div>
+      <div class="mc"><span class="mc-icon">🧋</span><h3>Freddo Cappuccino</h3><p data-k="mk2">Κρύος, αφράτος, τέλειος.</p></div>
+      <div class="mc"><span class="mc-icon">🍵</span><h3 data-k="mk3h">Τσάι &amp; Αφεψήματα</h3><p data-k="mk3">Βότανα Ηπείρου και διεθνείς επιλογές.</p></div>
+      <div class="mc"><span class="mc-icon">🍫</span><h3 data-k="mk4h">Ζεστή Σοκολάτα</h3><p data-k="mk4">Πλούσια ζεστή σοκολάτα για δροσερά βράδια.</p></div>
+    </div>
+    <div class="mpanel" id="t_sweet">
+      <div class="mc"><span class="mc-icon">🍦</span><h3 data-k="ms1h">Παγωτό</h3><p data-k="ms1">Χειροποίητο παγωτό σε μεγάλη ποικιλία γεύσεων.</p></div>
+      <div class="mc"><span class="mc-icon">🍝</span><h3>Spaghetti Ice</h3><p data-k="ms2">Το εντυπωσιακό παγωτό που μοιάζει με ζυμαρικά — must try!</p></div>
+      <div class="mc"><span class="mc-icon">🧇</span><h3 data-k="ms3h">Βάφλες</h3><p data-k="ms3">Φρέσκιες βάφλες με toppings της επιλογής σου.</p></div>
+      <div class="mc"><span class="mc-icon">🎂</span><h3 data-k="ms4h">Τούρτες &amp; Γλυκά</h3><p data-k="ms4">Εποχιακά γλυκά και καθημερινές λιχουδιές.</p></div>
+    </div>
+    <div class="mpanel" id="t_drink">
+      <div class="mc"><span class="mc-icon">🍺</span><h3 data-k="mb1h">Μπύρα</h3><p data-k="mb1">Ελληνικές και διεθνείς μπύρες, παγωμένες.</p></div>
+      <div class="mc"><span class="mc-icon">🍷</span><h3 data-k="mb2h">Κρασί</h3><p data-k="mb2">Ελληνικά και διεθνή κρασιά — κόκκινα, λευκά, ροζέ.</p></div>
+      <div class="mc"><span class="mc-icon">🫗</span><h3 data-k="mb3h">Τσίπουρο &amp; Ούζο</h3><p data-k="mb3">Αυθεντικά ελληνικά αποστάγματα με μεζεδάκι.</p></div>
+      <div class="mc"><span class="mc-icon">🥤</span><h3 data-k="mb4h">Αναψυκτικά</h3><p data-k="mb4">Φρεσκοστυμμένοι χυμοί, λεμονάδες και αναψυκτικά.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- AMBIANCE -->
+<section class="sect amb-section" id="ambiance">
+  <div class="sect-inner reveal">
+    <div class="amb-grid">
+      <div>
+        <p class="slabel" data-k="am_lbl">Η ατμόσφαιρα</p>
+        <h2 class="sheading" data-k="am_h">Χαλάρωση &amp;<br><em>απόλαυση</em></h2>
+        <div class="features">
+          <div class="fi"><span class="fi-icon">🌊</span><div class="fi-text"><strong data-k="f1t">Κεντρική Πλατεία Περδίκας</strong><span data-k="f1d">Ατμόσφαιρα ελληνικού χωριού με θέα στο Ιόνιο πέλαγος.</span></div></div>
+          <div class="fi"><span class="fi-icon">🎵</span><div class="fi-text"><strong data-k="f2t">Μουσική &amp; Ζωντανή Διασκέδαση</strong><span data-k="f2d">Επιλεγμένη μουσική για κάθε ώρα της ημέρας.</span></div></div>
+          <div class="fi"><span class="fi-icon">📶</span><div class="fi-text"><strong data-k="f3t">Δωρεάν WiFi</strong><span data-k="f3d">Μείνε συνδεδεμένος ενώ απολαμβάνεις το ποτό σου.</span></div></div>
+          <div class="fi"><span class="fi-icon">💳</span><div class="fi-text"><strong data-k="f4t">Κάρτες &amp; Ψηφιακές Πληρωμές</strong><span data-k="f4d">Δεχόμαστε όλες τις κάρτες και ψηφιακές πληρωμές.</span></div></div>
+          <div class="fi"><span class="fi-icon">🌅</span><div class="fi-text"><strong data-k="f5t">Ανοιχτό 24 ώρες, 7 ημέρες</strong><span data-k="f5d">Από τον πρωινό καφέ έως το βραδινό κοκτέιλ.</span></div></div>
+          <div class="fi"><span class="fi-icon">🏖️</span><div class="fi-text"><strong data-k="f6t">Κοντά στις παραλίες</strong><span data-k="f6d">Καραβοστάσι, Αγία Παρασκευή — μόνο 10 λεπτά με αυτοκίνητο.</span></div></div>
+        </div>
+      </div>
+      <div class="mosaic">
+        <div class="mt"><img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/13/0e/a7/54/getlstd-property-photo.jpg?w=900&h=-1&s=1" alt="Oasis" loading="lazy"/><div class="mt-ov"></div></div>
+        <div class="mt"><img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/24/28/a6/10/cocktail-time.jpg?w=900&h=500&s=1" alt="Cocktails" loading="lazy"/><div class="mt-ov"></div></div>
+        <div class="mt"><img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/13/31/2e/73/spaghetti-ice.jpg?w=1200&h=1200&s=1" alt="Ice cream" loading="lazy"/><div class="mt-ov"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="sect rev-section" id="reviews">
+  <div class="sect-inner reveal">
+    <p class="slabel" data-k="rv_lbl">Τι λένε οι επισκέπτες</p>
+    <h2 class="sheading" data-k="rv_h">Οι <em>κριτικές</em> μας</h2>
+    <div class="rating-big">4.7</div>
+    <div class="stars">★★★★★</div>
+    <p class="rsource" data-k="rv_src">7 κριτικές · TripAdvisor · #1 Bar στην Περδίκα</p>
+    <div class="rev-grid">
+      <div class="rc"><div class="rc-stars">★★★★★</div><p data-k="rv1">"Πολύ νόστιμο Long Island Iced Tea, φτιαγμένο σωστά από πολύ φιλικό προσωπικό. Καλή σχέση ποιότητας-τιμής."</p><p class="rc-auth" data-k="rv1a">— TripAdvisor επισκέπτης</p></div>
+      <div class="rc"><div class="rc-stars">★★★★★</div><p data-k="rv2">"Νόστιμο κοκτέιλ με φρούτα αντί για ξηρούς καρπούς και ποικιλία γεύσεων παγωτού! Πολύ φιλικό προσωπικό!"</p><p class="rc-auth" data-k="rv2a">— TripAdvisor επισκέπτης</p></div>
+      <div class="rc"><div class="rc-stars">★★★★★</div><p data-k="rv3">"Ήρθαμε μόνο για πρωινό και ευχάριστα εκπλαγήκαμε. Το φαγητό ήταν νόστιμο και ο ιδιοκτήτης εξαιρετικά φιλικός."</p><p class="rc-auth" data-k="rv3a">— TripAdvisor επισκέπτης</p></div>
+    </div>
+    <div style="margin-top:2.5rem;">
+      <a href="https://www.tripadvisor.nl/Restaurant_Review-g1488741-d14142008-Reviews-Oasis_Cafe_Bar-Perdika_Thesprotia_Region_Epirus.html" target="_blank" class="btn btn-o" data-k="rv_btn">TripAdvisor</a>
+    </div>
+  </div>
+</section>
+
+<!-- INFO -->
+<section class="info-section" id="info">
+  <div class="ib reveal">
+    <p class="ib-lbl" data-k="i1l">Τοποθεσία</p>
+    <h3 class="ib-h" data-k="i1h">Βρες μας</h3>
+    <p>Κεντρική Πλατεία<br>Περδίκα 46100<br>Θεσπρωτία, Ήπειρος<br>Ελλάδα</p>
+    <a href="https://maps.google.com/maps?q=39.36965,20.30201" target="_blank" class="map-a">→ <span data-k="maps">Google Maps</span></a><br>
+    <a href="https://www.tripadvisor.nl/Restaurant_Review-g1488741-d14142008-Reviews-Oasis_Cafe_Bar-Perdika_Thesprotia_Region_Epirus.html" target="_blank" class="ta-link"><span class="ta-dot"></span>TripAdvisor</a>
+  </div>
+  <div class="ib reveal">
+    <p class="ib-lbl" data-k="i2l">Ωράριο</p>
+    <h3 class="ib-h" data-k="i2h">Πάντα ανοιχτό</h3>
+    <div class="hr-row"><span data-k="d1">Δευτέρα</span><span class="open-t">0:00–24:00</span></div>
+    <div class="hr-row"><span data-k="d2">Τρίτη</span><span class="open-t">0:00–24:00</span></div>
+    <div class="hr-row"><span data-k="d3">Τετάρτη</span><span class="open-t">0:00–24:00</span></div>
+    <div class="hr-row"><span data-k="d4">Πέμπτη</span><span class="open-t">0:00–24:00</span></div>
+    <div class="hr-row"><span data-k="d5">Παρασκευή</span><span class="open-t">0:00–24:00</span></div>
+    <div class="hr-row"><span data-k="d6">Σάββατο</span><span class="open-t">0:00–24:00</span></div>
+    <div class="hr-row"><span data-k="d7">Κυριακή</span><span class="open-t">0:00–24:00</span></div>
+  </div>
+  <div class="ib reveal">
+    <p class="ib-lbl" data-k="i3l">Επικοινωνία</p>
+    <h3 class="ib-h" data-k="i3h">Καλέστε μας</h3>
+    <p><a href="tel:+302665091716">+30 2665 091716</a></p>
+    <p style="margin-top:0.4rem;font-size:0.68rem;opacity:0.35;" data-k="ph">Κρατήσεις &amp; πληροφορίες</p>
+    <div class="soc">
+      <a href="https://www.facebook.com/profile.php?id=100057027540365" target="_blank" class="sl" title="Facebook" style="font-family:serif;font-weight:bold;">f</a>
+      <a href="https://www.tripadvisor.nl/Restaurant_Review-g1488741-d14142008-Reviews-Oasis_Cafe_Bar-Perdika_Thesprotia_Region_Epirus.html" target="_blank" class="sl" style="font-size:0.52rem;letter-spacing:0.04em;">TA</a>
+    </div>
+    <p style="margin-top:1.8rem;font-size:0.7rem;line-height:1.9;color:rgba(242,233,216,0.3);" data-k="tags">Bar · Café · Pub<br>Cocktails · Καφές · Γλυκά<br>Πρωινό · Brunch · Late Night</p>
+  </div>
+</section>
+
+<footer>
+  <div class="fl">Oasis Cafe-Bar · Perdika · Est. 1998</div>
+  <div class="fc" data-k="fc">© 2025 Oasis Cafe-Bar — Περδίκα, Ελλάδα</div>
+</footer>
+
+<script>
+// REVEAL
+const obs = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target);}}),{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// TABS
+function showTab(id,btn){
+  document.querySelectorAll('.mpanel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tb').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// TRANSLATIONS
+const T = {
+  el:{
+    nav_c:'Κοκτέιλ',nav_a:'Σχετικά',nav_m:'Μενού',nav_i:'Επικοινωνία',
+    h_eye:'Κεντρική Πλατεία · Περδίκα, Θεσπρωτία',h_sub:'Cafe-Bar',
+    h_since:'Από το 1998 · Κάθε μέρα ανοιχτό',h_tagline:'Η δική σου όαση στην καρδιά της Περδίκας',
+    h_btn1:'Τα Κοκτέιλ μας',h_btn2:'Βρες μας',scroll:'Κάτω',
+    cl_lbl:'Signature Cocktails',cl_h:'Τα κοκτέιλ μας<br><em>σε ταξιδεύουν</em>',
+    cl_intro:'Από κλασικά στα χέρια έμπειρων barmen έως ειδικές δημιουργίες του Oasis — κάθε ποτό φτιάχνεται με μεράκι και φρέσκα υλικά.',
+    ci1:'Βότκα, τεκίλα, ρούμι, τζιν, τριπλ σεκ &amp; λεμόνι',ci2:'Ρούμι, φρέσκια μέντα, λάιμ, ζάχαρη &amp; soda',
+    ci3:'Βότκα, τριπλ σεκ, κράνμπερι &amp; λάιμ',ci4:'Τεκίλα, τριπλ σεκ, φρέσκος χυμός λάιμ',
+    ci5:'Λευκό ρούμι, χυμός λεμονιού, ζάχαρη',ci6:'Cachaça, λάιμ, ζάχαρη — φρέσκο &amp; δυνατό',
+    ci7:'Τρία είδη ρούμι, χυμοί φρούτων &amp; μπέρμπον',ci8_name:'Φρουτένια Δημιουργία',ci8:'Εποχιακά φρέσκα φρούτα — η έκπληξη της ημέρας',
+    ft_tag:'★ Αγαπημένο των επισκεπτών',ft_desc:'Το κλασικό μας, φτιαγμένο με τον παραδοσιακό τρόπο. Τέλεια ισορροπία ισχύος και γεύσης.',
+    rv_c1:'"Πολύ νόστιμο Long Island Iced Tea, φτιαγμένο σωστά από πολύ φιλικό προσωπικό. Καλή αξία."',
+    rv_c2:'"Νόστιμο κοκτέιλ με φρούτα αντί για ξηρούς καρπούς! Πολύ φιλικό προσωπικό!"',
+    ab_lbl:'Η ιστορία μας',ab_h:'Η καρδιά<br><em>της Περδίκας</em>',
+    ab_p1:'Από το 1998, το Oasis Cafe-Bar βρίσκεται στην κεντρική πλατεία της Περδίκας — το ιδανικό σημείο συνάντησης για κατοίκους και επισκέπτες.',
+    ab_p2:'Η Περδίκα βρίσκεται ανάμεσα στη Σύβοτα (12χλμ) και την Πάργα (15χλμ), με εκπληκτική θέα στο Ιόνιο και στα νησιά Κέρκυρα και Παξοί.',
+    b1:'Δωρεάν WiFi',b2:'Υπαίθρια καθίσματα',b3:'Κάρτες &amp; Ψηφιακή πληρωμή',b4:"Travellers' Choice",
+    st1:'TripAdvisor',st2:'Ίδρυση',st3:'Ανοιχτό κάθε μέρα',st4:'#1 Bar στην Περδίκα',
+    mn_lbl:'Τι σερβίρουμε',mn_h:'Το <em>μενού μας</em>',
+    tab1:'Κοκτέιλ',tab2:'Καφές &amp; Τσάι',tab3:'Γλυκά &amp; Παγωτό',tab4:'Ποτά &amp; Μπύρα',
+    mc1h:'Κλασικά Κοκτέιλ',mc1:'Mojito, Cosmopolitan, Margarita, Daiquiri — φτιαγμένα τέλεια.',
+    mc2:'Το bestseller μας. Πέντε λευκά πνεύματα, cola και λεμόνι.',
+    mc3h:'Φρουτένια Κοκτέιλ',mc3:'Εποχιακά φρέσκα φρούτα, δημιουργικές συνταγές.',
+    mc4h:'Frozen Cocktails',mc4:'Παγωμένες δημιουργίες για καυτές μέρες.',
+    mc5:'Επιλογή spirits και shots.',mc6:'Χωρίς αλκοόλ, εξίσου νόστιμα.',
+    mk1h:'Ελληνικός Καφές',mk1:'Ελληνικός, φραπέ και freddo — όπως τον αγαπάς.',mk2:'Κρύος, αφράτος, τέλειος.',
+    mk3h:'Τσάι &amp; Αφεψήματα',mk3:'Βότανα Ηπείρου και διεθνείς επιλογές.',mk4h:'Ζεστή Σοκολάτα',mk4:'Πλούσια ζεστή σοκολάτα.',
+    ms1h:'Παγωτό',ms1:'Χειροποίητο παγωτό σε μεγάλη ποικιλία.',ms2:'Εντυπωσιακό παγωτό που μοιάζει με ζυμαρικά — must try!',
+    ms3h:'Βάφλες',ms3:'Φρέσκιες βάφλες με toppings της επιλογής σου.',ms4h:'Τούρτες &amp; Γλυκά',ms4:'Εποχιακά γλυκά.',
+    mb1h:'Μπύρα',mb1:'Ελληνικές και διεθνείς μπύρες, παγωμένες.',mb2h:'Κρασί',mb2:'Ελληνικά και διεθνή κρασιά.',
+    mb3h:'Τσίπουρο &amp; Ούζο',mb3:'Αυθεντικά ελληνικά αποστάγματα.',mb4h:'Αναψυκτικά',mb4:'Φρεσκοστυμμένοι χυμοί και αναψυκτικά.',
+    am_lbl:'Η ατμόσφαιρα',am_h:'Χαλάρωση &amp;<br><em>απόλαυση</em>',
+    f1t:'Κεντρική Πλατεία Περδίκας',f1d:'Ατμόσφαιρα ελληνικού χωριού με θέα στο Ιόνιο.',
+    f2t:'Μουσική &amp; Ζωντανή Διασκέδαση',f2d:'Επιλεγμένη μουσική για κάθε ώρα.',
+    f3t:'Δωρεάν WiFi',f3d:'Μείνε συνδεδεμένος ενώ απολαμβάνεις το ποτό σου.',
+    f4t:'Κάρτες &amp; Ψηφιακές Πληρωμές',f4d:'Δεχόμαστε όλες τις κάρτες.',
+    f5t:'Ανοιχτό 24 ώρες, 7 ημέρες',f5d:'Από τον πρωινό καφέ έως το βραδινό κοκτέιλ.',
+    f6t:'Κοντά στις παραλίες',f6d:'Καραβοστάσι, Αγία Παρασκευή — 10 λεπτά.',
+    rv_lbl:'Τι λένε οι επισκέπτες',rv_h:'Οι <em>κριτικές</em> μας',rv_src:'7 κριτικές · TripAdvisor · #1 Bar στην Περδίκα',
+    rv1:'"Πολύ νόστιμο Long Island Iced Tea, φτιαγμένο σωστά. Καλή σχέση ποιότητας-τιμής."',rv1a:'— TripAdvisor επισκέπτης',
+    rv2:'"Νόστιμο κοκτέιλ με φρούτα και ποικιλία γεύσεων παγωτού! Πολύ φιλικό προσωπικό!"',rv2a:'— TripAdvisor επισκέπτης',
+    rv3:'"Ήρθαμε μόνο για πρωινό και ευχάριστα εκπλαγήκαμε. Ο ιδιοκτήτης εξαιρετικά φιλικός."',rv3a:'— TripAdvisor επισκέπτης',
+    rv_btn:'Όλες οι κριτικές στο TripAdvisor',
+    i1l:'Τοποθεσία',i1h:'Βρες μας',maps:'Google Maps',
+    i2l:'Ωράριο',i2h:'Πάντα ανοιχτό',
+    d1:'Δευτέρα',d2:'Τρίτη',d3:'Τετάρτη',d4:'Πέμπτη',d5:'Παρασκευή',d6:'Σάββατο',d7:'Κυριακή',
+    i3l:'Επικοινωνία',i3h:'Καλέστε μας',ph:'Κρατήσεις &amp; πληροφορίες',
+    tags:'Bar · Café · Pub<br>Cocktails · Καφές · Γλυκά<br>Πρωινό · Brunch · Late Night',
+    fc:'© 2025 Oasis Cafe-Bar — Περδίκα, Ελλάδα'
+  },
+  en:{
+    nav_c:'Cocktails',nav_a:'About',nav_m:'Menu',nav_i:'Contact',
+    h_eye:'Central Square · Perdika, Thesprotia',h_sub:'Cafe-Bar',
+    h_since:'Since 1998 · Open every day',h_tagline:'Your oasis in the heart of Perdika',
+    h_btn1:'Our Cocktails',h_btn2:'Find Us',scroll:'Scroll',
+    cl_lbl:'Signature Cocktails',cl_h:'Our cocktails<br><em>take you places</em>',
+    cl_intro:'From classics crafted by experienced barmen to unique Oasis creations — every drink is made with passion and fresh ingredients.',
+    ci1:'Vodka, tequila, rum, gin, triple sec &amp; lemon',ci2:'Rum, fresh mint, lime, sugar &amp; soda',
+    ci3:'Vodka, triple sec, cranberry juice &amp; lime',ci4:'Tequila, triple sec, fresh lime juice',
+    ci5:'White rum, lemon juice, sugar',ci6:'Cachaça, lime, sugar — fresh &amp; strong',
+    ci7:'Three rums, fruit juices &amp; bourbon',ci8_name:'Fruit Creation',ci8:'Seasonal fresh fruits — the surprise of the day',
+    ft_tag:'★ Guest favourite',ft_desc:'Our classic, made the traditional way by friendly staff. Perfect balance of strength and flavour.',
+    rv_c1:'"A very tasty Long Island Iced Tea, mixed properly by very friendly staff. Good value."',
+    rv_c2:'"Tasty cocktail with fruit instead of nuts and a variety of ice cream flavours! Very friendly staff!"',
+    ab_lbl:'Our story',ab_h:'The heart of<br><em>Perdika</em>',
+    ab_p1:'Since 1998, Oasis Cafe-Bar has stood on the central square of Perdika, Thesprotia — the perfect meeting point for locals and visitors.',
+    ab_p2:'Perdika lies between Sivota (12km) and Parga (15km), with stunning views of the Ionian Sea and the islands of Corfu and Paxos.',
+    b1:'Free WiFi',b2:'Outdoor seating',b3:'Card &amp; Digital payment',b4:"Travellers' Choice",
+    st1:'TripAdvisor',st2:'Established',st3:'Open every day',st4:'#1 Bar in Perdika',
+    mn_lbl:'What we serve',mn_h:'Our <em>menu</em>',
+    tab1:'Cocktails',tab2:'Coffee &amp; Tea',tab3:'Desserts &amp; Ice Cream',tab4:'Drinks &amp; Beer',
+    mc1h:'Classic Cocktails',mc1:'Mojito, Cosmopolitan, Margarita, Daiquiri — perfectly made.',
+    mc2:'Our bestseller. Five white spirits, cola and lemon.',
+    mc3h:'Fruit Cocktails',mc3:'Seasonal fresh fruits, creative recipes.',
+    mc4h:'Frozen Cocktails',mc4:'Frozen creations for hot summer days.',
+    mc5:'Selection of shots and spirits.',mc6:'Non-alcoholic, just as delicious.',
+    mk1h:'Greek Coffee',mk1:'Greek, frappé and freddo — the way you love it.',mk2:'Cold, frothy, perfect.',
+    mk3h:'Tea &amp; Herbal',mk3:'Epirus herbs and international options.',mk4h:'Hot Chocolate',mk4:'Rich hot chocolate.',
+    ms1h:'Ice Cream',ms1:'Handcrafted ice cream in a wide variety of flavours.',ms2:'The spectacular ice cream that looks like pasta — must try!',
+    ms3h:'Waffles',ms3:'Fresh waffles with toppings of your choice.',ms4h:'Cakes &amp; Sweets',ms4:'Seasonal sweets and daily treats.',
+    mb1h:'Beer',mb1:'Greek and international beers, ice cold.',mb2h:'Wine',mb2:'Greek and international wines.',
+    mb3h:'Tsipouro &amp; Ouzo',mb3:'Authentic Greek spirits.',mb4h:'Soft Drinks',mb4:'Fresh juices, lemonades and soft drinks.',
+    am_lbl:'The atmosphere',am_h:'Relax &amp;<br><em>enjoy</em>',
+    f1t:'Central Square of Perdika',f1d:'Greek village atmosphere with views of the Ionian Sea.',
+    f2t:'Music &amp; Entertainment',f2d:'Carefully selected music for every mood.',
+    f3t:'Free WiFi',f3d:'Stay connected while enjoying your drink.',
+    f4t:'Card &amp; Digital Payments',f4d:'We accept all major payment methods.',
+    f5t:'Open 24 hours, 7 days',f5d:'From morning coffee to evening cocktail.',
+    f6t:'Close to beaches',f6d:'Karavostasi, Agia Paraskevi — 10 minutes away.',
+    rv_lbl:'What guests say',rv_h:'Our <em>reviews</em>',rv_src:'7 reviews · TripAdvisor · #1 Bar in Perdika',
+    rv1:'"A very tasty Long Island Iced Tea, mixed properly by very friendly staff. Good value."',rv1a:'— TripAdvisor visitor',
+    rv2:'"Tasty cocktail with fruit and a variety of ice cream flavours! Very friendly staff!"',rv2a:'— TripAdvisor visitor',
+    rv3:'"We came only for breakfast and were pleasantly surprised. The owner was extremely friendly."',rv3a:'— TripAdvisor visitor',
+    rv_btn:'All reviews on TripAdvisor',
+    i1l:'Location',i1h:'Find us',maps:'Open in Google Maps',
+    i2l:'Opening hours',i2h:'Always open',
+    d1:'Monday',d2:'Tuesday',d3:'Wednesday',d4:'Thursday',d5:'Friday',d6:'Saturday',d7:'Sunday',
+    i3l:'Contact',i3h:'Call us',ph:'Reservations &amp; info',
+    tags:'Bar · Café · Pub<br>Cocktails · Coffee · Desserts<br>Breakfast · Brunch · Late Night',
+    fc:'© 2025 Oasis Cafe-Bar — Perdika, Greece'
+  },
+  de:{
+    nav_c:'Cocktails',nav_a:'Über uns',nav_m:'Menü',nav_i:'Kontakt',
+    h_eye:'Zentraler Platz · Perdika, Thesprotia',h_sub:'Cafe-Bar',
+    h_since:'Seit 1998 · Täglich geöffnet',h_tagline:'Deine Oase im Herzen von Perdika',
+    h_btn1:'Unsere Cocktails',h_btn2:'Finde uns',scroll:'Runter',
+    cl_lbl:'Signature Cocktails',cl_h:'Unsere Cocktails<br><em>entführen dich</em>',
+    cl_intro:'Von Klassikern erfahrener Barleute bis zu einzigartigen Oasis-Kreationen — jedes Getränk wird mit Leidenschaft und frischen Zutaten zubereitet.',
+    ci1:'Wodka, Tequila, Rum, Gin, Triple Sec &amp; Zitrone',ci2:'Rum, frische Minze, Limette, Zucker &amp; Soda',
+    ci3:'Wodka, Triple Sec, Cranberrysaft &amp; Limette',ci4:'Tequila, Triple Sec, frischer Limettensaft',
+    ci5:'Weißer Rum, Zitronensaft, Zucker',ci6:'Cachaça, Limette, Zucker — frisch &amp; stark',
+    ci7:'Drei Rumsorten, Fruchtsäfte &amp; Bourbon',ci8_name:'Frucht-Kreation',ci8:'Saisonale frische Früchte — die Überraschung des Tages',
+    ft_tag:'★ Gästefavorit',ft_desc:'Unser Klassiker, traditionell zubereitet. Perfekte Balance aus Stärke und Geschmack.',
+    rv_c1:'"Ein sehr leckerer Long Island Iced Tea, richtig zubereitet von freundlichem Personal. Guter Wert."',
+    rv_c2:'"Leckerer Cocktail mit Früchten und verschiedene Eissorten! Sehr freundliches Personal!"',
+    ab_lbl:'Unsere Geschichte',ab_h:'Das Herz von<br><em>Perdika</em>',
+    ab_p1:'Seit 1998 steht das Oasis Cafe-Bar auf dem zentralen Platz von Perdika — der ideale Treffpunkt für Einheimische und Besucher.',
+    ab_p2:'Perdika liegt zwischen Sivota (12km) und Parga (15km), mit Blick auf das Ionische Meer und die Inseln Korfu und Paxos.',
+    b1:'Kostenloses WLAN',b2:'Außensitzplätze',b3:'Karte &amp; Digitale Zahlung',b4:"Travellers' Choice",
+    st1:'TripAdvisor',st2:'Gegründet',st3:'Täglich geöffnet',st4:'#1 Bar in Perdika',
+    mn_lbl:'Was wir servieren',mn_h:'Unser <em>Menü</em>',
+    tab1:'Cocktails',tab2:'Kaffee &amp; Tee',tab3:'Desserts &amp; Eis',tab4:'Getränke &amp; Bier',
+    mc1h:'Klassische Cocktails',mc1:'Mojito, Cosmopolitan, Margarita, Daiquiri — perfekt zubereitet.',
+    mc2:'Unser Bestseller. Fünf Spirituosen, Cola und Zitrone.',
+    mc3h:'Frucht-Cocktails',mc3:'Saisonale frische Früchte, kreative Rezepte.',
+    mc4h:'Frozen Cocktails',mc4:'Gefrorene Kreationen für heiße Sommertage.',
+    mc5:'Auswahl an Shots und Spirituosen.',mc6:'Alkoholfrei, genauso lecker.',
+    mk1h:'Griechischer Kaffee',mk1:'Griechischer Kaffee, Frappé und Freddo.',mk2:'Kalt, schaumig, perfekt.',
+    mk3h:'Tee &amp; Kräuter',mk3:'Epirus-Kräuter und internationale Optionen.',mk4h:'Heiße Schokolade',mk4:'Reichhaltige heiße Schokolade.',
+    ms1h:'Eis',ms1:'Handgemachtes Eis in vielen Geschmacksrichtungen.',ms2:'Das spektakuläre Eis das wie Nudeln aussieht — must try!',
+    ms3h:'Waffeln',ms3:'Frische Waffeln mit Toppings nach Wahl.',ms4h:'Kuchen &amp; Süßigkeiten',ms4:'Saisonale Süßigkeiten.',
+    mb1h:'Bier',mb1:'Griechische und internationale Biere, eiskalt.',mb2h:'Wein',mb2:'Griechische und internationale Weine.',
+    mb3h:'Tsipouro &amp; Ouzo',mb3:'Authentische griechische Spirituosen.',mb4h:'Softdrinks',mb4:'Frische Säfte und Softdrinks.',
+    am_lbl:'Die Atmosphäre',am_h:'Entspannen &amp;<br><em>genießen</em>',
+    f1t:'Zentraler Platz von Perdika',f1d:'Griechisches Dorfambiente mit Blick auf das Ionische Meer.',
+    f2t:'Musik &amp; Unterhaltung',f2d:'Sorgfältig ausgewählte Musik für jede Stimmung.',
+    f3t:'Kostenloses WLAN',f3d:'Bleib verbunden, während du dein Getränk genießt.',
+    f4t:'Karte &amp; Digitale Zahlung',f4d:'Wir akzeptieren alle gängigen Zahlungsmethoden.',
+    f5t:'24 Stunden, 7 Tage geöffnet',f5d:'Vom Morgenkaffee bis zum Abendcocktail.',
+    f6t:'Strandnähe',f6d:'Karavostasi, Agia Paraskevi — 10 Minuten entfernt.',
+    rv_lbl:'Was Gäste sagen',rv_h:'Unsere <em>Bewertungen</em>',rv_src:'7 Bewertungen · TripAdvisor · #1 Bar in Perdika',
+    rv1:'"Ein sehr leckerer Long Island Iced Tea, richtig gemischt von freundlichem Personal. Gutes Preis-Leistungs-Verhältnis."',rv1a:'— TripAdvisor Besucher',
+    rv2:'"Leckerer Cocktail mit Früchten und Eissorten! Sehr freundliches Personal!"',rv2a:'— TripAdvisor Besucher',
+    rv3:'"Wir kamen nur zum Frühstück und waren angenehm überrascht. Der Besitzer äußerst freundlich."',rv3a:'— TripAdvisor Besucher',
+    rv_btn:'Alle Bewertungen auf TripAdvisor',
+    i1l:'Standort',i1h:'Finde uns',maps:'In Google Maps öffnen',
+    i2l:'Öffnungszeiten',i2h:'Immer geöffnet',
+    d1:'Montag',d2:'Dienstag',d3:'Mittwoch',d4:'Donnerstag',d5:'Freitag',d6:'Samstag',d7:'Sonntag',
+    i3l:'Kontakt',i3h:'Ruf uns an',ph:'Reservierungen &amp; Infos',
+    tags:'Bar · Café · Pub<br>Cocktails · Kaffee · Desserts<br>Frühstück · Brunch · Late Night',
+    fc:'© 2025 Oasis Cafe-Bar — Perdika, Griechenland'
+  },
+  nl:{
+    nav_c:'Cocktails',nav_a:'Over ons',nav_m:'Menu',nav_i:'Contact',
+    h_eye:'Centraal Plein · Perdika, Thesprotia',h_sub:'Cafe-Bar',
+    h_since:'Sinds 1998 · Elke dag open',h_tagline:'Jouw oase in het hart van Perdika',
+    h_btn1:'Onze Cocktails',h_btn2:'Vind ons',scroll:'Scroll',
+    cl_lbl:'Signature Cocktails',cl_h:'Onze cocktails<br><em>nemen je mee</em>',
+    cl_intro:'Van klassiekers gemaakt door ervaren barmannen tot unieke Oasis-creaties — elk drankje wordt gemaakt met passie en verse ingrediënten.',
+    ci1:'Wodka, tequila, rum, gin, triple sec &amp; citroen',ci2:'Rum, verse munt, limoen, suiker &amp; soda',
+    ci3:'Wodka, triple sec, cranberrysap &amp; limoen',ci4:'Tequila, triple sec, vers limoensap',
+    ci5:'Witte rum, citroensap, suiker',ci6:'Cachaça, limoen, suiker — fris &amp; sterk',
+    ci7:'Drie soorten rum, vruchtensappen &amp; bourbon',ci8_name:'Fruit Creatie',ci8:'Seizoensgebonden vers fruit — de verrassing van de dag',
+    ft_tag:'★ Favoriet van gasten',ft_desc:'Onze klassieker, op traditionele wijze bereid. Perfecte balans van kracht en smaak.',
+    rv_c1:'"Een erg lekkere Long Island Iced Tea, op de juiste manier gemengd door vriendelijk personeel."',
+    rv_c2:'"Lekkere cocktail met fruit en ijssmaken! Heel vriendelijk personeel!"',
+    ab_lbl:'Ons verhaal',ab_h:'Het hart van<br><em>Perdika</em>',
+    ab_p1:'Sinds 1998 staat Oasis Cafe-Bar op het centrale plein van Perdika, Thesprotia — het ideale ontmoetingspunt voor inwoners en bezoekers.',
+    ab_p2:'Perdika ligt tussen Sivota (12km) en Parga (15km), met prachtig uitzicht op de Ionische Zee en de eilanden Corfu en Paxos.',
+    b1:'Gratis WiFi',b2:'Buiten zitten',b3:'Kaart &amp; Digitaal betalen',b4:"Travellers' Choice",
+    st1:'TripAdvisor',st2:'Opgericht',st3:'Elke dag open',st4:'#1 Bar in Perdika',
+    mn_lbl:'Wat wij serveren',mn_h:'Ons <em>menu</em>',
+    tab1:'Cocktails',tab2:'Koffie &amp; Thee',tab3:'Desserts &amp; Ijs',tab4:'Drankjes &amp; Bier',
+    mc1h:'Klassieke Cocktails',mc1:'Mojito, Cosmopolitan, Margarita, Daiquiri — perfect gemaakt.',
+    mc2:'Onze bestseller. Vijf spirits, cola en citroen.',
+    mc3h:'Fruit Cocktails',mc3:'Seizoensgebonden vers fruit, creatieve recepten.',
+    mc4h:'Frozen Cocktails',mc4:'Bevroren creaties voor hete zomerdagen.',
+    mc5:'Keuze aan shots en spirits.',mc6:'Zonder alcohol, even lekker.',
+    mk1h:'Griekse Koffie',mk1:'Griekse koffie, frappé en freddo — zoals jij het lust.',mk2:'Koud, schuimig, perfect.',
+    mk3h:'Thee &amp; Kruiden',mk3:'Kruiden uit Epirus en internationale opties.',mk4h:'Warme Chocolademelk',mk4:'Rijke warme chocolademelk.',
+    ms1h:'Ijs',ms1:'Handgemaakt ijs in een grote verscheidenheid aan smaken.',ms2:'Het indrukwekkende ijs dat op pasta lijkt — must try!',
+    ms3h:'Wafels',ms3:'Verse wafels met toppings naar keuze.',ms4h:'Taarten &amp; Zoetigheden',ms4:'Seizoensgebonden zoetigheden.',
+    mb1h:'Bier',mb1:'Griekse en internationale bieren, ijskoud.',mb2h:'Wijn',mb2:'Griekse en internationale wijnen.',
+    mb3h:'Tsipouro &amp; Ouzo',mb3:'Authentieke Griekse gedistilleerde dranken.',mb4h:'Frisdranken',mb4:'Verse sappen, limonades en frisdranken.',
+    am_lbl:'De sfeer',am_h:'Ontspanning &amp;<br><em>genot</em>',
+    f1t:'Centraal Plein van Perdika',f1d:'Griekse dorpssfeer met uitzicht op de Ionische Zee.',
+    f2t:'Muziek &amp; Entertainment',f2d:'Zorgvuldig geselecteerde muziek voor elke stemming.',
+    f3t:'Gratis WiFi',f3d:'Blijf verbonden terwijl je van je drankje geniet.',
+    f4t:'Kaart &amp; Digitale Betaling',f4d:'Wij accepteren alle gangbare betaalmethoden.',
+    f5t:'24 uur open, 7 dagen',f5d:'Van ochtendkoffie tot avondcocktail.',
+    f6t:'Dicht bij de stranden',f6d:'Karavostasi, Agia Paraskevi — 10 minuten rijden.',
+    rv_lbl:'Wat gasten zeggen',rv_h:'Onze <em>beoordelingen</em>',rv_src:'7 beoordelingen · TripAdvisor · #1 Bar in Perdika',
+    rv1:'"Een erg lekkere Long Island Iced Tea, op de juiste manier gemengd door vriendelijk personeel."',rv1a:'— TripAdvisor bezoeker',
+    rv2:'"Lekkere cocktail met fruit en ijssmaken! Heel vriendelijk personeel!"',rv2a:'— TripAdvisor bezoeker',
+    rv3:'"We kwamen alleen voor ontbijt en waren aangenaam verrast. De eigenaar uiterst vriendelijk."',rv3a:'— TripAdvisor bezoeker',
+    rv_btn:'Alle beoordelingen op TripAdvisor',
+    i1l:'Locatie',i1h:'Vind ons',maps:'Open in Google Maps',
+    i2l:'Openingstijden',i2h:'Altijd open',
+    d1:'Maandag',d2:'Dinsdag',d3:'Woensdag',d4:'Donderdag',d5:'Vrijdag',d6:'Zaterdag',d7:'Zondag',
+    i3l:'Contact',i3h:'Bel ons',ph:'Reserveringen &amp; informatie',
+    tags:'Bar · Café · Pub<br>Cocktails · Koffie · Desserts<br>Ontbijt · Brunch · Late Night',
+    fc:'© 2025 Oasis Cafe-Bar — Perdika, Griekenland'
+  }
+};
+
+function setLang(lang){
+  const t = T[lang]; if(!t) return;
+  document.querySelectorAll('[data-k]').forEach(el=>{
+    const k = el.getAttribute('data-k');
+    if(t[k]!==undefined) el.innerHTML = t[k];
+  });
+  document.querySelectorAll('.lb').forEach(b=>b.classList.remove('active'));
+  document.querySelector(`.lb[onclick="setLang('${lang}')"]`).classList.add('active');
+  document.documentElement.lang = lang;
+}
+
+setLang('el');
+</script>
+</body>
+</html>
